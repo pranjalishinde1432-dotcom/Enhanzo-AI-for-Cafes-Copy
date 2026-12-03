@@ -1,100 +1,88 @@
 # Enhanzo – AI-Powered Cafe Business Intelligence Platform
 
-Enhanzo is a cafe business intelligence platform designed to help cafe owners collect business information, organise operational data and explore data-driven insights through an interactive web application.
-
-The project combines a React-based frontend with a Python Flask backend and Supabase database integration. It also includes an AI service architecture for exploring cafe survey data and menu analysis.
-
-> **Project type:** Collaborative Team Project  
-> **Project status:** Development / Foundational Implementation  
-> **Attribution:** Developed collaboratively. Please add the names of the actual project contributors and link to the original project repository where applicable.
-
----
+An intelligent cafe business platform designed to organise business information, collect cafe survey data and explore data-driven insights through a modern web application.
 
 ## Project Overview
 
-The cafe industry involves multiple business decisions related to menu offerings, customer preferences and business performance.
+Enhanzo is a cafe business intelligence platform that brings together business information management, data collection and AI-oriented analysis.
 
-Enhanzo aims to provide a digital platform for collecting cafe business information and supporting business analysis through structured data workflows.
+The application uses React.js for its frontend, Python Flask for backend API development and Supabase for database integration. Its AI service module includes Google Gemini and LlamaIndex components for exploring cafe survey data and analysing menu information.
 
-The application includes a frontend dashboard, backend API services, database integration and an AI service module.
-
-## Key Components
+## Key Modules
 
 ### 1. Business Information Management
-- Collects cafe and business-related information.
-- Provides API endpoints to submit business details.
-- Retrieves saved business information through backend services.
+- Collect cafe and business-related information.
+- Submit business details through backend APIs.
+- Retrieve stored business information.
+- Integrate application data with Supabase.
 
 ### 2. Interactive Dashboard
 - React-based user interface.
-- Dashboard pages for displaying and managing application information.
-- User authentication context and protected route components.
+- Dashboard pages for business information and analysis.
+- Login and registration interfaces.
+- Profile management interface.
+- Protected route components.
 
-### 3. Data Management
-- Supabase integration for database operations.
-- SQL schema for database structure.
-- Excel-based cafe survey data included in the backend data directory.
+### 3. Data Collection and Management
+- Cafe survey data management.
+- Excel-based data collection dataset.
+- Structured database schema.
+- Supabase database integration.
 
-### 4. AI Service Architecture
-- AI service module using LlamaIndex.
-- Google Gemini integration configured for language and multimodal tasks.
+### 4. AI and Data Analysis
+- Google Gemini integration in the AI service module.
+- LlamaIndex-based document indexing.
 - Hugging Face sentence-transformer embeddings.
-- Local vector index storage for survey-data retrieval.
-- Menu image analysis functionality defined in the AI service module.
+- Vector storage for survey-data retrieval.
+- Menu image analysis functionality.
 
-**Implementation note:** Some AI-facing API endpoints are currently disabled or return placeholder responses. The presence of the AI service module does not mean every AI feature is currently available through the application.
-
----
+*Note: Some AI-related API endpoints are currently disabled or implemented as placeholders in the supplied codebase.*
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Component | Technology |
 |---|---|
-| Frontend | React.js, JavaScript, HTML5, CSS |
+| Frontend | React.js, JavaScript |
 | Build Tool | Vite |
 | Styling | Tailwind CSS |
 | Backend | Python, Flask |
-| API | Flask REST endpoints |
+| API | Flask REST API |
 | Database | Supabase |
 | Database Schema | SQL |
-| AI Integration | Google Gemini, LlamaIndex |
-| Embeddings | Hugging Face Sentence Transformers |
+| AI Integration | Google Gemini |
+| AI Framework | LlamaIndex |
+| Embeddings | Hugging Face |
 | Data Processing | Pandas, OpenPyXL |
-| HTTP Client | Axios |
+| API Communication | Axios |
 | Version Control | Git, GitHub |
 
----
-
-## Project Architecture
-
-The application follows a frontend-backend architecture.
+## System Architecture
 
 ```text
-                 ENHANZO PLATFORM
-                        |
-             +----------+----------+
-             |                     |
-        React Frontend         Python Backend
-             |                     |
-       User Interface          Flask API
-             |                     |
-       Axios Requests       API Endpoints
-                                   |
-                         +---------+---------+
-                         |                   |
-                     Supabase            AI Service
-                     Database        Gemini / LlamaIndex
-                                             |
-                                      Survey Data and
-                                      Vector Storage
+             ENHANZO APPLICATION
+                       |
+              React.js Frontend
+                       |
+                  Axios API
+                       |
+                 Python Flask
+                       |
+            +----------+----------+
+            |                     |
+        Supabase              AI Service
+        Database                  |
+                            Google Gemini
+                                  |
+                              LlamaIndex
+                                  |
+                           Survey Data
+                           Vector Storage
 ```
 
----
-
-## Project Directory Structure
+## Project Structure
 
 ```text
-Enhanzo_AI_for_Cafes/
+Enhanzo/
 │
 ├── backend/
 │   ├── app.py
@@ -103,17 +91,8 @@ Enhanzo_AI_for_Cafes/
 │   ├── ai_service.py
 │   ├── schema.sql
 │   ├── requirements.txt
-│   ├── available_models.txt
-│   ├── check_models.py
-│   │
 │   ├── data/
-│   │   └── Cafes Data Collection (Responses).xlsx
-│   │
 │   └── storage/
-│       ├── default__vector_store.json
-│       ├── docstore.json
-│       ├── graph_store.json
-│       └── index_store.json
 │
 ├── frontend/
 │   ├── public/
@@ -124,81 +103,57 @@ Enhanzo_AI_for_Cafes/
 │   │   ├── services/
 │   │   ├── App.jsx
 │   │   └── main.jsx
-│   │
 │   ├── package.json
-│   ├── package-lock.json
 │   └── vite.config.js
 │
 ├── frontend_old/
-│   ├── static/
-│   └── templates/
-│
+├── requirements.txt
 └── README.md
 ```
-
----
 
 ## Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the application:
-
-- Python 3.10 or a compatible version
+- Python
 - Node.js and npm
 - Git
-- A Supabase project
+- Supabase account
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd Enhanzo-AI-for-Cafes
+git clone <repository-url>
+cd Enhanzo_AI_for_Cafes
 ```
 
 ### 2. Backend Setup
 
-Navigate to the backend directory:
-
 ```bash
 cd backend
-```
 
-Create a virtual environment:
-
-```bash
 python -m venv venv
-```
 
-Activate the environment.
-
-Windows:
-
-```bash
 venv\Scripts\activate
-```
 
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Configure the environment variables in a `.env` file:
+Create a `.env` file in the backend directory:
 
 ```env
-SUPABASE_URL=your_supabase_project_url
+SUPABASE_URL=your_supabase_url
 SUPABASE_KEY=your_supabase_key
 GOOGLE_API_KEY=your_google_api_key
 ```
 
-Start the Flask application:
+Run the Flask backend:
 
 ```bash
 python app.py
 ```
 
-The backend is configured to run at:
+Backend URL:
 
 ```text
 http://localhost:5000
@@ -206,102 +161,66 @@ http://localhost:5000
 
 ### 3. Frontend Setup
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 ```bash
 cd frontend
-```
 
-Install dependencies:
-
-```bash
 npm install
-```
 
-Create a `.env` file using `.env.example` as a reference:
-
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_KEY=your_supabase_anon_key
-VITE_API_BASE_URL=http://localhost:5000/api
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the local development URL displayed in the terminal, usually:
+Frontend development URL:
 
 ```text
 http://localhost:5173
 ```
 
----
+Configure the frontend environment variables using `.env.example`.
+
+## Database Integration
+
+Supabase is used for database connectivity and business information management.
+
+The backend includes:
+
+- Supabase client configuration.
+- Business details insertion.
+- Business details retrieval.
+- SQL database schema.
 
 ## API Endpoints
 
-The backend defines the following API endpoints:
-
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/` | Backend status response |
-| POST | `/api/business-details` | Submit business information |
+| GET | `/` | Backend status |
+| POST | `/api/business-details` | Save business information |
 | GET | `/api/business-details` | Retrieve business information |
-| POST | `/api/upload-survey` | Survey upload endpoint (currently disabled) |
-| POST | `/api/chat` | Chat endpoint (currently placeholder) |
-| GET | `/api/chat/history` | Chat history endpoint (currently returns an empty list) |
+| POST | `/api/upload-survey` | Survey upload endpoint (disabled) |
+| POST | `/api/chat` | Chat endpoint (placeholder implementation) |
+| GET | `/api/chat/history` | Retrieve chat history (currently returns an empty list) |
 
----
+## Future Enhancements
 
-## Database
-
-The project uses Supabase for database integration.
-
-The backend includes:
-- Supabase client configuration.
-- Business details insertion and retrieval.
-- SQL schema file (`schema.sql`).
-
-The database must be configured with the required tables and access policies before the application can use persistent data successfully.
-
----
-
-## Future Development Scope
-
-Potential areas for further development include:
-
-- Enabling the AI-powered cafe recommendation workflow.
-- Completing survey-data upload and processing.
-- Integrating the AI service with the frontend chat interface.
-- Expanding cafe performance analytics.
-- Improving data visualisation and reporting.
-- Strengthening authentication and database access controls.
-
-These are development opportunities, not claims that the features are already implemented.
-
----
+- Complete AI-powered cafe recommendations.
+- Enable survey upload and processing.
+- Integrate AI responses with the frontend.
+- Develop interactive business analytics dashboards.
+- Improve data visualisation.
+- Expand menu analysis functionality.
 
 ## Security Considerations
 
-- Keep API keys and database credentials in environment variables.
-- Never commit `.env` files containing actual credentials.
-- Review Supabase Row Level Security (RLS) policies.
-- Avoid publishing private survey responses or personal information.
-- Review all configuration files before making the repository public.
+- Store API keys in environment variables.
+- Configure Supabase Row Level Security.
+- Protect database credentials.
+- Avoid publishing private survey information.
+- Review environment files before deployment.
 
----
+## Project Information
 
-## Team Contribution
-
-This project was developed collaboratively.
-
-**Project contributors:** Add the actual names of the team members and describe their respective contributions here.
-
----
-
-## Project Disclaimer
-
-This repository represents a collaborative project codebase. Features and services may require additional configuration, integration and testing. The documentation describes the structure and implementation visible in the repository and does not imply that all components are production-ready.
-
+**Project:** Enhanzo – AI for Cafes  
+**Category:** Cafe Business Intelligence / Web Application  
+**Architecture:** Frontend and Backend Application  
+**Technologies:** React.js, Python Flask, Supabase, Google Gemini and LlamaIndex
